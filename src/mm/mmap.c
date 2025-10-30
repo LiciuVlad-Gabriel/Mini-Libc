@@ -34,7 +34,7 @@ int munmap(void *addr, size_t length)
 
     if (ret < 0) {
         errno = -ret;
-        return MAP_FAILED;
+        return -1;
     }
 
     return ret;
