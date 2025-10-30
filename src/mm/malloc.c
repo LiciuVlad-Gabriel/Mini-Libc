@@ -7,31 +7,49 @@
 #include <string.h>
 #include <stdlib.h>
 
+
 void *malloc(size_t size)
 {
-	/* TODO: Implement malloc(). */
-	return NULL;
+    void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (ptr == MAP_FAILED) {
+        return NULL;
+    }
+	mem_list_add(ptr, size);
+    return ptr;
 }
 
 void *calloc(size_t nmemb, size_t size)
 {
-	/* TODO: Implement calloc(). */
-	return NULL;
+    void *ret = mmap(NULL, nmemb * size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (ret == MAP_FAILED)
+    {
+        return NULL;
+    }
+    return ret;
 }
 
 void free(void *ptr)
 {
-	/* TODO: Implement free(). */
+    struct mem_list *block = mem_list_find(ptr);
+    munmap(block->start, block->len);
+    mem_list_del(block->start);
+	return;
 }
+
+
 
 void *realloc(void *ptr, size_t size)
 {
-	/* TODO: Implement realloc(). */
-	return NULL;
+    void *ret = mremap(ptr, sizeof(ptr), size, 0);
+    if (ret == MAP_FAILED)
+    {
+        return NULL;
+    }
+    return ret;
 }
 
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
-	/* TODO: Implement reallocarray(). */
-	return NULL;
+	ptr = realloc(ptr, nmemb*size);
+	return ptr;
 }
