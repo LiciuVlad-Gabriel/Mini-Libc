@@ -23,7 +23,7 @@ char *strcpy(char *destination, const char *source)
 char *strncpy(char *destination, const char *source, size_t len)
 {
 	char *copy = destination;
-	int cnt = 0;
+	size_t cnt = 0;
 	while (*source && cnt < len) {
 		*copy = *source;
 		copy++;
@@ -60,7 +60,7 @@ char *strncat(char *destination, const char *source, size_t len)
 	while (*copy) {
 		copy++;
 	}
-	for (int i = 0;*source && i < len;i++) {
+	for (size_t i = 0;*source && i < len;i++) {
 		*copy = *source;
 		source++;
 		copy++;
@@ -96,7 +96,7 @@ int strcmp(const char *str1, const char *str2)
 
 int strncmp(const char *str1, const char *str2, size_t len)
 {
-	int i = 0;
+	size_t i = 0;
 	while (*str1 && *str2 && *str1 == *str2 && i < len)
 	{
 		str1++;
@@ -143,7 +143,7 @@ char *strchr(const char *str, int c)
 		str++;
 	}
 	if ((int) *str == c)
-		return str;
+		return (char *) str;
 	return NULL;
 }
 
@@ -153,11 +153,11 @@ char *strrchr(const char *str, int c)
 	while (*str)
 	{
 		if ((int)*str == c)
-			prev = str;
+			prev = (char *) str;
 		str++;
 	}
 	if ((int) *str == c)
-		return str;
+		return (char *) str;
 	return prev;
 }
 
@@ -173,7 +173,7 @@ char *strstr(const char *haystack, const char *needle)
 				break;
 		}
 		if (i == len)
-			return haystack;
+			return (char *)haystack;
 		haystack++;
 	}
 	return NULL;
@@ -192,7 +192,7 @@ char *strrstr(const char *haystack, const char *needle)
 				break;
 		}
 		if (i == len)
-			str = haystack;
+			str = (char *)haystack;
 		haystack++;
 	}
 	return str;
